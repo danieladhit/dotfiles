@@ -12,6 +12,7 @@
     home = "/Users/${user}";
   };
   system.stateVersion = 6;
+  home-manager.backupFileExtension = "backup";
   system.defaults = {
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";
@@ -28,18 +29,38 @@
   nix-homebrew = {
     enable = true;
     inherit user;
+
+    # Automatically migrate Homebrew installations if needed
+    autoMigrate = true;
   };
   homebrew = {
     enable = true;
-    onActivation.cleanup = "zap";  # remove anything not listed here
-    onActivation.autoUpdate = true;
-    onActivation.extraFlags = [ "--force" ];
+
+    #onActivation.cleanup = "zap";  # remove anything not listed here
+    #onActivation.autoUpdate = true;
+    #onActivation.extraFlags = [ "--force" ];
+
+    onActivation = {
+      cleanup = "none";
+      autoUpdate = false;
+      upgrade = false;
+    };
+
     brews = [
       "herdr"
+      "git"
+      "lftp"
+      "mole"
+      "mysql"
+      "python@3.12"
+      "ripgrep"
+      "sshpass"
+      "yarn"
     ];
     casks = [
       "wezterm"
       "claude-code"
+      "copilot-cli"
     ];
   };
 }
