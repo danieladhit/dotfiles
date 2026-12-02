@@ -17,6 +17,8 @@ in
     lazygit
     neovim
     gopls
+    ansible   # infra automation
+    nodejs
     # the font everything renders in
     nerd-fonts.hack
   ];
